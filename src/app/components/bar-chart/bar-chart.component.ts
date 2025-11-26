@@ -52,8 +52,8 @@ export class BarChartComponent implements OnInit {
     // Elemento div
     const div = this.renderer.createElement('div');
     // Propiedades del div
-    this.renderer.setStyle(div, 'width', '100%');
-    this.renderer.setStyle(div, 'height', '100%');
+    this.renderer.setStyle(div, 'min-height', '300px');
+    this.renderer.setStyle(div, 'height', '40vh');
     this.renderer.setStyle(div, 'margin', 'auto');
     this.renderer.setStyle(div, 'text-align', 'center');
     // Ahora añadir el atributo ID al div
