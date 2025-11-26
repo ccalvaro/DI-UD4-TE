@@ -37,7 +37,8 @@ export class BarChartComponent implements OnInit {
       if (datos === undefined) {
         // Limpiar los datos del componente
         this.apiData = [];
-        return; // Salir sin hacer nada más
+        // Salir sin hacer nada más
+        return; 
       }
       if (datos != undefined) {
         this.apiData.push(datos);

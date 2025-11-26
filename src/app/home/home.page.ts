@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { GestionApi } from '../servicios/gestion-api';
 
 @Component({
   selector: 'app-home',
@@ -7,7 +8,6 @@ import { Component } from '@angular/core';
   standalone: false,
 })
 export class HomePage {
-  
   backgroundColorCat: string[] = [
     'rgba(255, 99, 132, 0.2)',
     'rgba(255, 159, 64, 0.2)',
@@ -39,10 +39,18 @@ export class HomePage {
 
   tipoDeChartSeleccionado: string = 'bar-chart';
 
-  constructor() {}
+  constructor(private gestionApiService: GestionApi) {}
 
   public segmentChanged(event: any) {
-
     this.tipoDeChartSeleccionado = event.detail.value;
+    // Cuando se selecciona bar-chart, limpiamos y recargamos los datos
+    if (this.tipoDeChartSeleccionado == 'bar-chart') {
+      // Limpia primero
+      this.gestionApiService.limpiarCategorias(); 
+      // Carga las categorias
+      this.categorias.forEach((categoria) => {
+        this.gestionApiService.cargarCategoria(categoria);
+      });
+    }
   }
 }
