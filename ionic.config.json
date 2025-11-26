@@ -1,0 +1,7 @@
+{
+  "name": "DI-UD4-TE",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
