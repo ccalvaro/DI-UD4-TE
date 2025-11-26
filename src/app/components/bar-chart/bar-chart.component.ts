@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, Renderer2 } from '@angular/core';
 import { Chart } from 'chart.js';
 
 import { GestionApi } from 'src/app/servicios/gestion-api';
@@ -23,11 +23,13 @@ export class BarChartComponent  implements OnInit {
   public apiData: { categoria: string; totalResults: number }[] = [];
 
 
-  constructor(private gestionApiService: GestionApi) { }
+  constructor(private gestionApiService: GestionApi, private elemRef: ElementRef,  private renderer: Renderer2) { }
 
   ngOnInit() {
 
     // Aquí se inicializa el chart
+    console.log("Inicializa bar-chart");
+    this.inicializarChart();
 
     // suscribirse al servicio
     this.gestionApiService.datos$.subscribe((datos) => {
@@ -36,6 +38,36 @@ export class BarChartComponent  implements OnInit {
         this.chart.update();
       }
     });
+  }
+
+  private inicializarChart() {
+
+    // Conseguir los datos
+
+    // Crear los elementos HTML para cargarlos dinámicamente
+
+    // Elemento div
+    const div = this.renderer.createElement('div');
+    // Propiedades del div
+    this.renderer.setStyle(div, 'width', '100%');
+    this.renderer.setStyle(div, 'height', '100%');
+    this.renderer.setStyle(div, 'margin', 'auto');
+    this.renderer.setStyle(div, 'text-align', 'center');
+    // Ahora añadir el atributo ID al div 
+    this.renderer.setAttribute(div, 'id', 'containerbarChart');
+
+    // Crear el elemento canvas
+    const canvas = this.renderer.createElement('canvas');
+    // Añadir el atributo id al canvas
+    this.renderer.setAttribute(canvas, 'id', 'BarChart');
+
+    // Agregar el canvas al div
+    this.renderer.appendChild(div, canvas);
+    // Agregar el div al elemento actual del componente
+    this.renderer.appendChild(this.elemRef.nativeElement, div);
+
+    // Crear la gráfica
+
   }
 
 }
