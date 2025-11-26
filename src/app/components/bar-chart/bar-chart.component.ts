@@ -13,6 +13,9 @@ export class BarChartComponent  implements OnInit {
   @Input() borderColorCat: string[] = [];
   @Input() categorias: string[] = [];
 
+  // Objeto apiData
+  
+
   constructor() { }
 
   ngOnInit() {}
