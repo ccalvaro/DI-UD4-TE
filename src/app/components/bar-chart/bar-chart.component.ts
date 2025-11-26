@@ -150,8 +150,5 @@ export class BarChartComponent implements OnInit {
     this.chart.data.datasets = Object.values(datasetsByCategory);
     this.chart.update();
 
-    /*
-
-   */
   }
 }
