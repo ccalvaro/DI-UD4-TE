@@ -7,9 +7,8 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <!-- (ionChange)="segmentChanged($event)" -->
 
-  <ion-segment [value]="tipoDeChartSeleccionado">
+  <ion-segment [value]="tipoDeChartSeleccionado" (ionChange)="segmentChanged($event)">
 
     <ion-segment-button value="bar-chart">
       <ion-label>Bar Chart</ion-label>

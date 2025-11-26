@@ -40,4 +40,9 @@ export class HomePage {
   tipoDeChartSeleccionado: string = 'bar-chart';
 
   constructor() {}
+
+  public segmentChanged(event: any) {
+
+    this.tipoDeChartSeleccionado = event.detail.value;
+  }
 }
