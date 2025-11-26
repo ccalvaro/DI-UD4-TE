@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
   selector: 'app-bar-chart',
@@ -7,6 +7,11 @@ import { Component, OnInit } from '@angular/core';
   standalone: false
 })
 export class BarChartComponent  implements OnInit {
+
+  // Para pasar los datos desde home
+  @Input() backgroundColorCat: string[] = [];
+  @Input() borderColorCat: string[] = [];
+  @Input() categorias: string[] = [];
 
   constructor() { }
 
