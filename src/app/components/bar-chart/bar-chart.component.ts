@@ -36,7 +36,7 @@ export class BarChartComponent implements OnInit {
     this.gestionApiService.datos$.subscribe((datos) => {
       if (datos != undefined) {
         this.apiData.push(datos);
-        this.chart.update();
+        this.actualizarChart();
       }
     });
   }
@@ -71,21 +71,13 @@ export class BarChartComponent implements OnInit {
 
     // Crear la gráfica
 
-    const datasetsByCategory: {
-      label: string[];
-      data: number[];
-      backgroundColor: string[];
-      borderColor: string[];
-      borderWidth: number;
-    }[] = [];
-
     this.chart = new Chart(canvas, {
       // tipo de la grafica
       type: 'bar',
       // origen de datos (justo arriba)
       data: {
         labels: [],
-        datasets: []
+        datasets: [],
       },
       // opciones del grafico
       options: {
@@ -109,5 +101,55 @@ export class BarChartComponent implements OnInit {
         },
       },
     });
+  }
+
+  private actualizarChart() {
+    const datasetsByCompany: {
+      [key: string]: {
+        label: string;
+        data: number[];
+        backgroundColor: string[];
+        borderColor: string[];
+        borderWidth: number;
+      };
+    } = {};
+
+    this.apiData.forEach(
+      (row: { categoria: string; totalResults: number }, index: number) => {
+        const categoria = row.categoria;
+        const totalResults = row.totalResults;
+
+        if (!datasetsByCompany[categoria]) {
+          datasetsByCompany[categoria] = {
+            label: 'Valores de ' + categoria,
+            data: [],
+            backgroundColor: [this.backgroundColorCat[index]],
+            borderColor: [this.borderColorCat[index]],
+            borderWidth: 1,
+          };
+        }
+
+        // Asignar los datos al dataset
+        datasetsByCompany[categoria].data[index] = totalResults;
+        datasetsByCompany[categoria].backgroundColor[index] =
+          this.backgroundColorCat[index];
+        datasetsByCompany[categoria].borderColor[index] =
+          this.borderColorCat[index];
+      }
+    );
+
+    this.chart.data.labels = [];
+    this.apiData.forEach((row: { categoria: string; totalResults: number }) => {
+      if (this.chart.data.labels) {
+        this.chart.data.labels.push(row.categoria);
+      }
+    });
+
+    this.chart.data.datasets = Object.values(datasetsByCompany);
+    this.chart.update();
+
+    /*
+
+   */
   }
 }
