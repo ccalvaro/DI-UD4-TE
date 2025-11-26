@@ -34,6 +34,11 @@ export class BarChartComponent implements OnInit {
 
     // suscribirse al servicio
     this.gestionApiService.datos$.subscribe((datos) => {
+      if (datos === undefined) {
+        // Limpiar los datos del componente
+        this.apiData = [];
+        return; // Salir sin hacer nada más
+      }
       if (datos != undefined) {
         this.apiData.push(datos);
         this.actualizarChart();
