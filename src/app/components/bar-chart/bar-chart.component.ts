@@ -106,7 +106,7 @@ export class BarChartComponent implements OnInit {
   }
 
   private actualizarChart() {
-    const datasetsByCompany: {
+    const datasetsByCategory: {
       [key: string]: {
         label: string;
         data: number[];
@@ -121,8 +121,8 @@ export class BarChartComponent implements OnInit {
         const categoria = row.categoria;
         const totalResults = row.totalResults;
 
-        if (!datasetsByCompany[categoria]) {
-          datasetsByCompany[categoria] = {
+        if (!datasetsByCategory[categoria]) {
+          datasetsByCategory[categoria] = {
             label: 'Valores de ' + categoria,
             data: [],
             backgroundColor: [this.backgroundColorCat[index]],
@@ -132,10 +132,10 @@ export class BarChartComponent implements OnInit {
         }
 
         // Asignar los datos al dataset
-        datasetsByCompany[categoria].data[index] = totalResults;
-        datasetsByCompany[categoria].backgroundColor[index] =
+        datasetsByCategory[categoria].data[index] = totalResults;
+        datasetsByCategory[categoria].backgroundColor[index] =
           this.backgroundColorCat[index];
-        datasetsByCompany[categoria].borderColor[index] =
+        datasetsByCategory[categoria].borderColor[index] =
           this.borderColorCat[index];
       }
     );
@@ -147,7 +147,7 @@ export class BarChartComponent implements OnInit {
       }
     });
 
-    this.chart.data.datasets = Object.values(datasetsByCompany);
+    this.chart.data.datasets = Object.values(datasetsByCategory);
     this.chart.update();
 
     /*
