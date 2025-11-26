@@ -1,4 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { Chart } from 'chart.js';
+
+import { GestionApi } from 'src/app/servicios/gestion-api';
 
 @Component({
   selector: 'app-bar-chart',
@@ -12,12 +15,27 @@ export class BarChartComponent  implements OnInit {
   @Input() backgroundColorCat: string[] = [];
   @Input() borderColorCat: string[] = [];
   @Input() categorias: string[] = [];
+  
+  // almacenar los datos del chart
+  public chart!: Chart;
 
   // Objeto apiData
-  
+  public apiData: { categoria: string; totalResults: number }[] = [];
 
-  constructor() { }
 
-  ngOnInit() {}
+  constructor(private gestionApiService: GestionApi) { }
+
+  ngOnInit() {
+
+    // Aquí se inicializa el chart
+
+    // suscribirse al servicio
+    this.gestionApiService.datos$.subscribe((datos) => {
+      if (datos != undefined) {
+        this.apiData.push(datos);
+        this.chart.update();
+      }
+    });
+  }
 
 }
