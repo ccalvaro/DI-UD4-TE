@@ -41,12 +41,20 @@ export class HomePage {
 
   constructor(private gestionApiService: GestionApi) {}
 
+  ngOnInit() {
+    // Cargar datos inicialmente
+    this.gestionApiService.limpiarCategorias();
+    this.categorias.forEach((categoria) => {
+      this.gestionApiService.cargarCategoria(categoria);
+    });
+  }
+
   public segmentChanged(event: any) {
     this.tipoDeChartSeleccionado = event.detail.value;
     // Cuando se selecciona bar-chart, limpiamos y recargamos los datos
     if (this.tipoDeChartSeleccionado == 'bar-chart') {
       // Limpia primero
-      this.gestionApiService.limpiarCategorias(); 
+      this.gestionApiService.limpiarCategorias();
       // Carga las categorias
       this.categorias.forEach((categoria) => {
         this.gestionApiService.cargarCategoria(categoria);

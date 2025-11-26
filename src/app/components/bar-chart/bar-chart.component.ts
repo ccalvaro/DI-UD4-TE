@@ -48,10 +48,6 @@ export class BarChartComponent implements OnInit {
   }
 
   private inicializarChart() {
-    // Conseguir los datos
-    this.categorias.forEach((elemento) => {
-      this.gestionApiService.cargarCategoria(elemento);
-    });
 
     // Crear los elementos HTML para cargarlos dinámicamente
 
