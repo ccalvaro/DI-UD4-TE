@@ -7,9 +7,9 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
-<!-- (ionChange)="segmentChanged($event)" -->
-  
-  <ion-segment [value]="tipoDeChartSeleccionado" >
+  <!-- (ionChange)="segmentChanged($event)" -->
+
+  <ion-segment [value]="tipoDeChartSeleccionado">
 
     <ion-segment-button value="bar-chart">
       <ion-label>Bar Chart</ion-label>
@@ -26,34 +26,35 @@
   </ion-segment>
 
   @if (tipoDeChartSeleccionado == 'bar-chart') {
-    <ion-grid>
-      <ion-row>
-        <ion-col size="6">
-          <app-bar-chart></app-bar-chart>
-        </ion-col>
-        <ion-col size="6">
-          <ion-row>
-            <ion-col size="12">
-              <app-line-chart></app-line-chart>
-            </ion-col>
-          </ion-row>
-          <ion-row>
-            <ion-col size="12">
-              <app-pie-chart></app-pie-chart>
-            </ion-col>
-          </ion-row>
-        </ion-col>
-      </ion-row>
-    </ion-grid>
+  <ion-grid>
+    <ion-row>
+      <ion-col size="6">
+        <app-bar-chart [backgroundColorCat]="backgroundColorCat" [borderColorCat]="borderColorCat"
+          [categorias]="categorias"></app-bar-chart>
+      </ion-col>
+      <ion-col size="6">
+        <ion-row>
+          <ion-col size="12">
+            <app-line-chart></app-line-chart>
+          </ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col size="12">
+            <app-pie-chart></app-pie-chart>
+          </ion-col>
+        </ion-row>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
   }
-  
+
   @if (tipoDeChartSeleccionado == 'line-chart') {
-    <app-line-chart></app-line-chart>
+  <app-line-chart></app-line-chart>
   }
 
   @if (tipoDeChartSeleccionado == 'pie-chart') {
-    <app-pie-chart></app-pie-chart>
+  <app-pie-chart></app-pie-chart>
   }
 
-  
+
 </ion-content>
