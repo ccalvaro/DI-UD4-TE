@@ -1,20 +1,59 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      Blank
+      Gráficos
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<!-- (ionChange)="segmentChanged($event)" -->
+  
+  <ion-segment [value]="tipoDeChartSeleccionado" >
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+    <ion-segment-button value="bar-chart">
+      <ion-label>Bar Chart</ion-label>
+    </ion-segment-button>
+
+    <ion-segment-button value="line-chart">
+      <ion-label>Line Chart</ion-label>
+    </ion-segment-button>
+
+    <ion-segment-button value="pie-chart">
+      <ion-label>Pie Chart</ion-label>
+    </ion-segment-button>
+
+  </ion-segment>
+
+  @if (tipoDeChartSeleccionado == 'bar-chart') {
+    <ion-grid>
+      <ion-row>
+        <ion-col size="6">
+          <app-bar-chart></app-bar-chart>
+        </ion-col>
+        <ion-col size="6">
+          <ion-row>
+            <ion-col size="12">
+              <app-line-chart></app-line-chart>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col size="12">
+              <app-pie-chart></app-pie-chart>
+            </ion-col>
+          </ion-row>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  }
+  
+  @if (tipoDeChartSeleccionado == 'line-chart') {
+    <app-line-chart></app-line-chart>
+  }
+
+  @if (tipoDeChartSeleccionado == 'pie-chart') {
+    <app-pie-chart></app-pie-chart>
+  }
+
+  
 </ion-content>
